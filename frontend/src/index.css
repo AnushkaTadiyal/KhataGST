@@ -1,0 +1,454 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   KhataGST — Soft Neo-Brutalist Fintech
+   SINGLE SOURCE OF TRUTH for colour, radius and shadow.
+   Never hardcode a hex in a component; use a var() or the
+   corresponding Tailwind token registered in tailwind.config.js
+   ============================================================ */
+:root {
+  /* --- Core palette (spec B) --- */
+  --bg: #FFFFFF;
+  --ink: #0B0B0B;
+  --green: #9DE86B;
+  --lavender: #A5A5F5;
+  --shadow: #6B6B6B;
+  --muted: #6F6F6F;
+  --danger: #E5484D;
+  --warn: #F5A524;
+
+  /* --- Radii (spec B) --- */
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --radius-row: 16px;
+
+  /* --- Border (spec B) --- */
+  --border-width: 1.5px;
+  --border-color: var(--ink);
+
+  /* --- Signature solid offset shadow (spec B) --- */
+  --shadow-card: 6px 6px 0 var(--shadow);
+  --shadow-sm: 4px 4px 0 var(--shadow);
+  --shadow-hover: 8px 8px 0 var(--shadow);
+  --shadow-press: 2px 2px 0 var(--shadow);
+
+  /* --- Tints derived from tokens (for fills / soft states) --- */
+  --green-tint: #EAF9DC;
+  --lavender-tint: #EDEDFD;
+  --danger-tint: #FCE7E8;
+  --warn-tint: #FEF1DB;
+  --surface-sunken: #F7F7F7;
+
+  /* ============================================================
+     LEGACY ALIASES
+     Older components still reference these names. They are mapped
+     onto the new palette so a not-yet-restyled surface inherits the
+     new look instead of the retired platinum/mocha theme.
+     ============================================================ */
+  --ground: var(--bg);
+  --surface: #FFFFFF;
+  --border: var(--ink);
+  --divider: var(--ink);
+  --chip-neutral: var(--surface-sunken);
+  --text-2: var(--ink);
+  --primary: var(--ink);
+  --primary-deep: var(--ink);
+  --primary-hover: #242424;
+  --nav-pill-bg: var(--green);
+  --nav-pill-text: var(--ink);
+
+  /* Highlighter → lavender is now a general secondary/pending colour */
+  --hl-fill: rgba(165, 165, 245, 0.30);
+  --hl-border: #5B5BC4;
+  --hl-label-bg: #3B3BA8;
+  --hl-arc: var(--lavender);
+
+  /* Semantic → mapped to the spec's danger / warn / green */
+  --blocking-bg: var(--danger-tint);
+  --blocking-text: #B31D22;
+  --blocking-border: var(--danger);
+  --warning-bg: var(--warn-tint);
+  --warning-text: #8A5A00;
+  --warning-border: var(--warn);
+  --ok-bg: var(--green-tint);
+  --ok-text: #1D6B2E;
+  --ok-border: #3F8F4F;
+
+  /* Utility */
+  --demo-chip-bg: var(--ink);
+  --demo-chip-text: #FFFFFF;
+  --disabled-bg: #E4E4E4;
+  --disabled-text: #7A7A7A;
+  --on-primary-deep-title: #FFFFFF;
+  --on-primary-deep-body: #C9C9C9;
+  --ring-track: rgba(255, 255, 255, 0.22);
+  --photo-paper: #FFFFFF;
+  --photo-ink: #0B0B0B;
+  --photo-rule: #DDDDDD;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Poppins', 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system,
+      BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  /* Decoration: single soft green glow, top-left only (spec B) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+      circle at 0% 0%,
+      rgba(157, 232, 107, 0.15) 0%,
+      rgba(157, 232, 107, 0.06) 22%,
+      rgba(255, 255, 255, 0) 46%
+    );
+  }
+
+  /* Poppins is geometric; keep headings tight per spec B */
+  h1, h2, h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Hindi: Devanagari font + generous line-height so longer strings never clip */
+  :lang(hi), [lang="hi"] {
+    line-height: 1.6;
+    font-family: 'Noto Sans Devanagari', 'Poppins', 'Inter', sans-serif;
+  }
+
+  /* Visible focus ring — 3px green (spec C8) */
+  *:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Touch targets: min 44px (spec F). Checkbox/radio excluded on purpose. */
+  button,
+  a,
+  [role="button"],
+  input:not([type='checkbox']):not([type='radio']),
+  select {
+    min-height: 44px;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    min-height: 0;
+    accent-color: var(--ink);
+  }
+}
+
+/* ============================================================
+   NEO-BRUTALIST PRIMITIVES
+   Thin black border + solid offset shadow, no blur anywhere.
+   ============================================================ */
+
+/* Signature: card / row / control surface */
+.nb {
+  border: var(--border-width) solid var(--ink);
+  box-shadow: var(--shadow-card);
+  background-color: #FFFFFF;
+}
+
+.nb-sm {
+  border: var(--border-width) solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  background-color: #FFFFFF;
+}
+
+/* Interactive: lift on hover, press on active. Never a blurry shadow. */
+.nb-hover {
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+}
+.nb-hover:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-hover);
+}
+.nb-hover:active {
+  transform: translate(3px, 3px);
+  box-shadow: var(--shadow-press);
+}
+
+/* Non-interactive raised card */
+.nb-card {
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  background-color: #FFFFFF;
+}
+
+/* Row-style table row (spec C7) */
+.nb-row {
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-row);
+  box-shadow: var(--shadow-sm);
+  background-color: #FFFFFF;
+}
+
+/* Pills */
+.nb-pill {
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  background-color: #FFFFFF;
+}
+
+/* Hero analytics card: black ground, grey offset shadow, inner dark glow */
+.nb-hero {
+  border: var(--border-width) solid var(--ink);
+  border-radius: 28px;
+  box-shadow: var(--shadow-card);
+  background-color: var(--ink);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}
+.nb-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 78% 8%,
+    rgba(157, 232, 107, 0.16) 0%,
+    rgba(11, 11, 11, 0) 55%
+  );
+}
+
+/* Inputs / selects / dropzones */
+.nb-input {
+  border: var(--border-width) solid var(--ink);
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.nb-input:focus,
+.nb-input:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Dashed upload dropzone */
+.nb-dropzone {
+  border: 2px dashed var(--ink);
+  border-radius: var(--radius-card);
+  background-color: #FFFFFF;
+}
+.nb-dropzone[data-dragging='true'] {
+  background-color: var(--green-tint);
+  border-color: var(--ink);
+}
+
+/* Tiles (spec C4) */
+.nb-tile-green {
+  background-color: var(--green);
+  color: var(--ink);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.nb-tile-lavender {
+  background-color: var(--lavender);
+  color: var(--ink);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.nb-tile-ink {
+  background-color: var(--ink);
+  color: #FFFFFF;
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.nb-tile-plain {
+  background-color: #FFFFFF;
+  color: var(--ink);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Status badges: always paired with a text label, never colour alone */
+.nb-badge {
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.nb-badge-ok {
+  background-color: var(--green);
+  color: var(--ink);
+}
+.nb-badge-pending {
+  background-color: var(--lavender);
+  color: var(--ink);
+}
+.nb-badge-danger {
+  background-color: var(--danger-tint);
+  color: var(--blocking-text);
+  border-color: var(--danger);
+}
+.nb-badge-warn {
+  background-color: var(--warn-tint);
+  color: var(--warning-text);
+  border-color: var(--warn);
+}
+
+/* Legend dots (spec C3) */
+.nb-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.nb-dot-ok {
+  background-color: var(--green);
+  border: 1.5px solid var(--ink);
+}
+.nb-dot-total {
+  background-color: var(--ink);
+}
+.nb-dot-pending {
+  background-color: transparent;
+  border: 1.5px solid var(--lavender);
+}
+
+/* Horizontal scrollers hide the scrollbar but stay swipeable */
+.nb-scroll-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.nb-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keep long Hindi/GSTIN strings from overflowing their box */
+.nb-safe-text {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Subtle row flash when an error is resolved */
+@keyframes nb-flash {
+  0% { background-color: var(--hl-fill); }
+  100% { background-color: transparent; }
+}
+.nb-flash {
+  animation: nb-flash 600ms ease-out;
+}
+
+/* ============================================================
+   LEGACY UTILITY BRIDGES
+   Kept so components not yet restyled resolve to the new palette.
+   ============================================================ */
+.bg-ground { background-color: var(--bg); }
+.bg-surface { background-color: var(--surface); }
+.border-border { border-color: var(--ink); }
+.border-divider { border-color: var(--ink); }
+.bg-chip-neutral { background-color: var(--surface-sunken); }
+.text-ink { color: var(--ink); }
+.text-text-2 { color: var(--ink); }
+.text-muted { color: var(--muted); }
+.bg-primary { background-color: var(--ink); }
+.text-primary { color: var(--ink); }
+.border-primary { border-color: var(--ink); }
+.bg-primary-deep { background-color: var(--ink); }
+.bg-nav-pill-bg { background-color: var(--green); }
+.text-nav-pill-text { color: var(--ink); }
+
+.bg-hl-fill { background-color: var(--hl-fill); }
+.border-hl-border { border-color: var(--hl-border); }
+.bg-hl-label-bg { background-color: var(--hl-label-bg); }
+
+.bg-blocking-bg { background-color: var(--blocking-bg) !important; }
+.text-blocking-text { color: var(--blocking-text) !important; }
+.border-blocking-border { border-color: var(--danger) !important; }
+
+.bg-warning-bg { background-color: var(--warning-bg) !important; }
+.text-warning-text { color: var(--warning-text) !important; }
+
+.bg-ok-bg { background-color: var(--ok-bg) !important; }
+.text-ok-text { color: var(--ok-text) !important; }
+.border-ok-border { border-color: var(--ok-border) !important; }
+
+.bg-demo-chip-bg { background-color: var(--demo-chip-bg) !important; }
+.text-demo-chip-text { background-color: var(--demo-chip-text) !important; }
+
+.bg-disabled-bg { background-color: var(--disabled-bg) !important; }
+.text-disabled-text { color: var(--disabled-text) !important; }
+
+/* ============================================================
+   MIGRATION BRIDGE
+   Screens not yet structurally restyled still reference the old
+   surface classes. These rules give them the signature treatment
+   (1.5px black border + solid offset shadow) so a single visual
+   language holds across the whole app during the migration.
+   ============================================================ */
+.bg-surface.rounded-xl,
+.bg-surface.rounded-2xl,
+.bg-white.rounded-xl,
+.bg-surface.rounded-lg.border,
+.bg-white.rounded-xl.border {
+  border: 1.5px solid var(--ink) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* Legacy primary buttons adopt the offset shadow */
+button.bg-primary,
+a.bg-primary {
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* No blurry shadow may survive anywhere (spec B) */
+.shadow-sm,
+.shadow,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.shadow-2xl {
+  box-shadow: none !important;
+}
+
+/* Respect prefers-reduced-motion (spec C8): kill transforms + shadow motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .nb-hover:hover,
+  .nb-hover:active {
+    transform: none !important;
+    box-shadow: var(--shadow-card) !important;
+  }
+}

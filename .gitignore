@@ -11,3 +11,5 @@ dist/
 eval/real/
 uploads/
 .DS_Store
+*.log
+*_demo_out.txt

@@ -11,6 +11,7 @@ import { SummaryScreen } from './pages/SummaryScreen';
 import { ExportScreen } from './pages/ExportScreen';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from './components/ui';
+import type { PendingReviewDraft } from './types';
 
 type ReviewFilter = 'all' | 'blocking' | 'validated';
 
@@ -38,6 +39,7 @@ export const AppContent: React.FC = () => {
   });
 
   const [showProfile, setShowProfile] = useState(false);
+  const [reviewDraft, setReviewDraft] = useState<PendingReviewDraft | null>(null);
   const [globalPeriod, setGlobalPeriod] = useState<string>('2026-11');
 
   /* Filters that the dashboard tiles and the header search box drive. */
@@ -85,10 +87,12 @@ export const AppContent: React.FC = () => {
 
   const handleSelectTab = (tab: NavTab, entryId?: number | null) => {
     setShowProfile(false);
+    if (tab === 'scan') setReviewDraft(null);
     // A direct tab tap clears a dashboard-imposed filter. When the assistant sends
     // the owner to the blocking errors behind a specific entry, keep that filter.
     setReviewFilter(tab === 'review' && entryId ? 'blocking' : 'all');
     setActiveTab(tab);
+    
   };
 
   /* Signed-out gate.
@@ -158,7 +162,10 @@ export const AppContent: React.FC = () => {
             <HomeScreen
               period={globalPeriod}
               onPeriodChange={setGlobalPeriod}
-              onNavigateToScan={() => setActiveTab('scan')}
+              onNavigateToScan={() => {
+                  setReviewDraft(null);
+                  setActiveTab('scan');
+              }}
               onNavigateToReview={handleNavigateToReview}
               onNavigateToExport={() => setActiveTab('export')}
               onOpenAuth={() => setShowProfile(true)}
@@ -166,13 +173,20 @@ export const AppContent: React.FC = () => {
             />
           )}
           {activeTab === 'scan' && (
-            <Upload onNavigateToReview={() => setActiveTab('review')} />
+            <Upload
+              onNavigateToReview={() => setActiveTab('review')}
+              onExtractedForReview={(draft) => {
+                setReviewDraft(draft);
+                setActiveTab('review');
+              }}
+            />
           )}
           {activeTab === 'review' && (
             <ReviewTable
               onNavigateToExport={() => setActiveTab('export')}
               initialFilter={reviewFilter}
               searchTerm={searchTerm}
+              sourceImageUrl={reviewDraft?.previewUrl ?? null}
             />
           )}
           {activeTab === 'summary' && (

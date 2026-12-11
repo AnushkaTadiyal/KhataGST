@@ -87,7 +87,7 @@ export const AppContent: React.FC = () => {
 
   const handleSelectTab = (tab: NavTab, entryId?: number | null) => {
     setShowProfile(false);
-    if (tab === 'scan') setReviewPhotoURL(null);
+    if (tab === 'scan') setReviewPhotoUrl(null);
     // A direct tab tap clears a dashboard-imposed filter. When the assistant sends
     // the owner to the blocking errors behind a specific entry, keep that filter.
     setReviewFilter(tab === 'review' && entryId ? 'blocking' : 'all');

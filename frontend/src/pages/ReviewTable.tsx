@@ -29,12 +29,14 @@ interface ReviewTableProps {
   initialFilter?: 'all' | 'blocking' | 'validated';
   /** Set by the header search box. */
   searchTerm?: string;
+  sourceImageUrl?: string | null;
 }
 
 export const ReviewTable: React.FC<ReviewTableProps> = ({
   onNavigateToExport,
   initialFilter = 'all',
   searchTerm = '',
+  sourceImageUrl = null,
 }) => {
   const { t } = useTranslation();
   const [entries, setEntries] = useState<EntryReviewed[]>([]);
@@ -351,7 +353,7 @@ export const ReviewTable: React.FC<ReviewTableProps> = ({
       />
 
       {/* Section 1: Source Photo Panel (Height ~132px on mobile, expandable on tap) */}
-      <SourcePhotoPanel imageUrl={null} />
+      <SourcePhotoPanel imageUrl={sourceImageUrl} />
 
       {/* Section 2: Return Readiness Card */}
       <ReturnReadinessCard

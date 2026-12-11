@@ -78,8 +78,8 @@ class Settings(BaseSettings):
         allowed = os.getenv("ALLOWED_ORIGIN")
         if allowed:
             res = [o.strip() for o in allowed.split(",") if o.strip()]
-            if "https://khatagst-ui.onrender.com" not in res:
-                res.append("https://khatagst-ui.onrender.com")
+            if "https://khatagst-web.onrender.com" not in res:
+                res.append("https://khatagst-web.onrender.com")
             return res
 
         if isinstance(v, str):
@@ -89,15 +89,15 @@ class Settings(BaseSettings):
                 except Exception:
                     pass
             res = [i.strip() for i in v.split(",") if i.strip()]
-            if "https://khatagst-ui.onrender.com" not in res:
-                res.append("https://khatagst-ui.onrender.com")
+            if "https://khatagst-web.onrender.com" not in res:
+                res.append("https://khatagst-web.onrender.com")
             return res
         elif isinstance(v, list):
             res = list(v)
-            if "https://khatagst-ui.onrender.com" not in res:
-                res.append("https://khatagst-ui.onrender.com")
+            if "https://khatagst-web.onrender.com" not in res:
+                res.append("https://khatagst-web.onrender.com")
             return res
-        return ["http://localhost:5173", "http://localhost:3000", "https://khatagst-ui.onrender.com"]
+        return ["http://localhost:5173", "http://localhost:3000", "https://khatagst-web.onrender.com"]
 
     def get_jwt_secret(self) -> str:
         """Returns JWT_SECRET or fallback JWT_SECRET_KEY."""

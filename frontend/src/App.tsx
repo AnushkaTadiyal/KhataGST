@@ -11,7 +11,7 @@ import { SummaryScreen } from './pages/SummaryScreen';
 import { ExportScreen } from './pages/ExportScreen';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from './components/ui';
-import type { PendingReviewDraft } from './types';
+
 
 type ReviewFilter = 'all' | 'blocking' | 'validated';
 
@@ -39,7 +39,7 @@ export const AppContent: React.FC = () => {
   });
 
   const [showProfile, setShowProfile] = useState(false);
-  const [reviewDraft, setReviewDraft] = useState<PendingReviewDraft | null>(null);
+  const [reviewPhotoUrl, setReviewPhotoUrl] = useState<string | null>(null);
   const [globalPeriod, setGlobalPeriod] = useState<string>('2026-11');
 
   /* Filters that the dashboard tiles and the header search box drive. */
@@ -175,10 +175,10 @@ export const AppContent: React.FC = () => {
           {activeTab === 'scan' && (
             <Upload
               onNavigateToReview={() => setActiveTab('review')}
-              onExtractedForReview={(draft) => {
-                setReviewDraft(draft);
-                setActiveTab('review');
-              }}
+             onExtractedForReview={(photoUrl) => {
+              setReviewPhotoUrl(photoUrl);
+              setActiveTab('review');
+            }}
             />
           )}
           {activeTab === 'review' && (
@@ -186,7 +186,7 @@ export const AppContent: React.FC = () => {
               onNavigateToExport={() => setActiveTab('export')}
               initialFilter={reviewFilter}
               searchTerm={searchTerm}
-              sourceImageUrl={reviewDraft?.previewUrl ?? null}
+              sourceImageUrl={reviewPhotoUrl}
             />
           )}
           {activeTab === 'summary' && (

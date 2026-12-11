@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     CORS_ORIGINS: Union[List[str], str] = [
         "http://localhost:5173",
         "http://localhost:3000",
-        "https://khatagst-ui.onrender.com"
+        "https://khatagst-web.onrender.com"
     ]
 
     # Extraction settings

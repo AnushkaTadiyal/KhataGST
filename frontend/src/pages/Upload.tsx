@@ -641,7 +641,9 @@ export const Upload: React.FC<UploadProps> = ({
             {onNavigateToReview && (
               <button
                 type="button"
-                onClick={onNavigateToReview}
+                onClick={() => {
+                  onExtractedForReview?.(pages[0]?.previewUrl || null);
+                }}
                 className="flex items-center gap-1 font-bold underline hover:opacity-80"
               >
                 <span>Go to Review</span>

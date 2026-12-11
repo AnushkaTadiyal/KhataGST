@@ -25,9 +25,13 @@ interface PageItem {
 
 interface UploadProps {
   onNavigateToReview?: () => void;
+  onExtractedForReview?: (photoUrl: string | null) => void;
 }
 
-export const Upload: React.FC<UploadProps> = ({ onNavigateToReview }) => {
+export const Upload: React.FC<UploadProps> = ({
+  onNavigateToReview,
+  onExtractedForReview,
+}) => {
   const { t } = useTranslation();
   const [docType, setDocType] = useState<DocType>('SALES');
   const [file, setFile] = useState<File | null>(null);
@@ -283,6 +287,7 @@ export const Upload: React.FC<UploadProps> = ({ onNavigateToReview }) => {
             console.warn('Auto promotion warning for entry:', createErr);
           }
         }
+        onExtractedForReview?.(pages[0]?.previewUrl || null);
       } else {
         // Fallback condition: status is FAILED or PARTIAL or empty entries
         setStatus(result.status || 'FAILED');

@@ -351,13 +351,7 @@ export const ReviewTable: React.FC<ReviewTableProps> = ({
       />
 
       {/* Section 1: Source Photo Panel (Height ~132px on mobile, expandable on tap) */}
-      <SourcePhotoPanel
-        imageUrl={
-          entries.length > 0
-            ? '/fixtures/sample_invoice.png'
-            : null
-        }
-      />
+      <SourcePhotoPanel imageUrl={null} />
 
       {/* Section 2: Return Readiness Card */}
       <ReturnReadinessCard
